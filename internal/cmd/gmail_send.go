@@ -328,8 +328,8 @@ func (c *GmailSendCmd) rawModeConflict() string {
 
 func (c *GmailSendCmd) resolveTrackingConfig(ctx context.Context, account string, toRecipients, ccRecipients, bccRecipients []string, htmlBody string) (*tracking.Config, error) {
 	totalRecipients := len(toRecipients) + len(ccRecipients) + len(bccRecipients)
-	if totalRecipients != 1 && !c.TrackSplit {
-		return nil, usage("--track requires exactly 1 recipient (no cc/bcc); use --track-split for per-recipient sends")
+	if totalRecipients == 0 {
+		return nil, usage("--track requires at least 1 recipient")
 	}
 
 	if strings.TrimSpace(htmlBody) == "" {
